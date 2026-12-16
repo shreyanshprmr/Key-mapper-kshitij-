@@ -22,9 +22,13 @@ jobs:
 
       - name: Build debug APK
         run: |
+          if [ -f KeyMapper.zip ]; then
+            mkdir -p unz
+            unzip -o KeyMapper.zip -d unz
+          fi
           F=$(find . -name settings.gradle.kts -not -path './.git/*' | head -n 1)
           if [ -z "$F" ]; then
-            echo "settings.gradle.kts repo mein mili hi nahi. Repo ki files:"
+            echo "settings.gradle.kts nahi mili. Repo ki files:"
             ls -R | head -50
             exit 1
           fi
